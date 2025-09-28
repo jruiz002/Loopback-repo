@@ -1,3 +1,7 @@
+// Cargar variables de entorno desde .env
+import * as dotenv from 'dotenv';
+dotenv.config();
+
 import {ApplicationConfig, UsersApplication} from './application';
 
 export * from './application';
@@ -30,6 +34,11 @@ if (require.main === module) {
       openApiSpec: {
         // useful when used with OpenAPI-to-GraphQL to locate your application
         setServersFromRequest: true,
+      },
+      cors: {
+        origin: process.env.CORS_ORIGINS?.split(',') ?? ['http://localhost:3000'],
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
       },
     },
   };
