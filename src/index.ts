@@ -4,12 +4,14 @@ export * from './application';
 
 export async function main(options: ApplicationConfig = {}) {
   const app = new UsersApplication(options);
+  // Add controllers, services to app
   await app.boot();
+  // Start Rest Server
   await app.start();
 
   const url = app.restServer.url;
   console.log(`Server is running at ${url}`);
-
+  
   return app;
 }
 

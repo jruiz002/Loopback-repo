@@ -9,6 +9,8 @@ import {RestApplication} from '@loopback/rest';
 import {ServiceMixin} from '@loopback/service-proxy';
 import path from 'path';
 import {MySequence} from './sequence';
+import {UserService} from './services/user.service';
+import {UserRepository} from './repositories/user.repository';
 
 export {ApplicationConfig};
 
@@ -20,6 +22,10 @@ export class UsersApplication extends BootMixin(
 
     // Set up the custom sequence
     this.sequence(MySequence);
+
+    // Configuring DI
+    this.bind('services.UserService').toClass(UserService);
+    this.bind('repositories.UserRepository').toClass(UserRepository);
 
     // Set up default home page
     this.static('/', path.join(__dirname, '../public'));
