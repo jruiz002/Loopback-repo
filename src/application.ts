@@ -11,6 +11,8 @@ import path from 'path';
 import {MySequence} from './sequence';
 import {UserService} from './services/user.service';
 import {UserRepository} from './repositories/user.repository';
+import {DbDataSource} from './datasources/db.datasources';
+import {AuthService} from './services/auth.service';
 
 export {ApplicationConfig};
 
@@ -24,6 +26,9 @@ export class UsersApplication extends BootMixin(
     this.sequence(MySequence);
 
     // Configuring DI
+    this.bind('config.jwt.secret').to(process.env.JWT_SECRET ?? 'dev-secret-key');
+    this.dataSource(DbDataSource);
+    this.bind('services.AuthService').toClass(AuthService);
     this.bind('services.UserService').toClass(UserService);
     this.bind('repositories.UserRepository').toClass(UserRepository);
 
